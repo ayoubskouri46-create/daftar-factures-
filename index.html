@@ -1,85 +1,370 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f9fc">
+<meta name="theme-color" content="#092653">
 <title>دفتر الفواتير</title>
 <style>
-:root{--navy:#12345b;--blue:#2466a5;--blue2:#347fbd;--gold:#c7a35b;--goldp:#f8f1e3;--ink:#243447;--muted:#77869a;--line:#e6ebf1;--bg:#f5f7fb;--white:#fff;--green:#16845b;--red:#bd3b45;--shadow:0 12px 32px #193b5d0b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
-.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.top-inner{max-width:1240px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px}.brand-icon{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,var(--navy),var(--blue));color:#fff;display:grid;place-items:center;font-size:24px;box-shadow:0 5px 14px #12345b25}.brand h1{font-size:20px;margin:0 0 4px;color:var(--navy)}.brand p{font-size:12px;color:var(--muted);margin:0}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.top-actions button{border:1px solid var(--line);background:#fff;color:var(--navy);padding:9px 12px;border-radius:10px;font-weight:bold}
-.layout{max-width:1240px;margin:22px auto;padding:0 18px;display:grid;grid-template-columns:225px minmax(0,1fr);gap:20px}.sidebar{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;height:max-content;position:sticky;top:86px;box-shadow:var(--shadow)}.navbtn{width:100%;display:flex;align-items:center;gap:11px;border:0;background:transparent;color:#53657a;text-align:right;padding:13px 12px;border-radius:11px;margin:3px 0;font-weight:bold}.navbtn .ico{width:25px;text-align:center;font-size:17px}.navbtn.active,.navbtn:hover{background:#edf4fb;color:var(--navy)}.navbtn.active{border-right:3px solid var(--gold)}
-.main{min-width:0}.page{display:none}.page.active{display:block}.welcome{background:linear-gradient(115deg,#12345b,#286da8);color:white;border-radius:19px;padding:25px 26px;margin-bottom:17px;position:relative;overflow:hidden;box-shadow:0 12px 26px #12345b20}.welcome:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff20;border-radius:50%;left:-65px;top:-115px}.welcome h2{margin:0 0 8px;font-size:23px}.welcome p{margin:0;color:#e0eaf4;font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:17px}.stat,.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:17px}.stat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.stat .label{font-size:13px;color:var(--muted)}.stat .stat-icon{width:36px;height:36px;border-radius:11px;background:#eef4fb;display:grid;place-items:center;color:var(--blue);font-size:18px}.stat strong{font-size:23px;color:var(--navy)}.card{padding:19px;margin-bottom:17px}.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.card h2{font-size:18px;color:var(--navy);margin:0}.gold-line{height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin:12px 0 17px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{margin-bottom:12px}.field label{display:block;font-size:13px;font-weight:bold;color:#52647a;margin-bottom:7px}input,textarea,select{width:100%;padding:11px 12px;border:1px solid #dce3eb;border-radius:10px;background:#fff;color:var(--ink);outline:none}input:focus,textarea:focus,select:focus{border-color:var(--blue2);box-shadow:0 0 0 3px #347fbd17}.section-title{background:#f5f8fc;color:var(--navy);border-right:4px solid var(--gold);padding:10px 12px;font-weight:bold;margin:17px 0 13px;border-radius:8px}
-.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:540px}th,td{border-bottom:1px solid var(--line);padding:10px 7px;text-align:center}th{background:#f5f8fc;color:var(--navy);font-size:13px}td input{padding:8px 5px;text-align:center;border-radius:8px}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:bold}.primary{background:var(--navy);color:#fff}.primary:hover{background:var(--blue)}.secondary{background:#edf2f8;color:var(--navy)}.gold{background:var(--gold);color:#172d46}.danger{background:#fff0f0;color:var(--red)}.success{background:#e8f6ef;color:var(--green)}.small-btn{padding:7px 10px;font-size:12px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.totals{max-width:390px;margin:16px 0 0 auto;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:13px}.total-row{display:flex;justify-content:space-between;padding:7px 2px;color:#526174}.total-final{border-top:2px solid var(--gold);margin-top:5px;padding-top:12px;color:var(--navy);font-weight:bold;font-size:19px}
-.invoice-list .saved-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line)}.saved-row:last-child{border-bottom:0}.saved-main strong{color:var(--navy)}.saved-main small{display:block;color:var(--muted);margin-top:5px}.row-actions{display:flex;gap:6px;flex-wrap:wrap}.empty{padding:22px;text-align:center;color:var(--muted)}.search{max-width:380px}.customer-chip{display:inline-block;background:var(--goldp);color:#72551e;padding:6px 10px;border-radius:20px;font-size:12px}.note{font-size:13px;color:var(--muted);line-height:1.8}.invoice-paper{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}.paper-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:3px solid var(--gold);padding-bottom:15px;margin-bottom:16px}.paper-head h2{color:var(--navy);font-size:25px;margin:0 0 5px}.paper-head p{margin:0;color:var(--muted);font-size:13px}.paper-no{background:var(--goldp);color:#72551e;padding:10px 13px;border-radius:10px;font-weight:bold}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.info-box{border:1px solid var(--line);border-radius:10px;padding:12px}.info-box label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.info-box input{border:0;padding:3px 0;border-radius:0}#notes{min-height:75px}footer{text-align:center;color:#8290a0;font-size:12px;padding:14px}
-body.dark{--ink:#e6edf5;--muted:#a4b2c2;--line:#304257;--bg:#101b29;--white:#172638;--shadow:0 12px 32px #0003}body.dark .topbar,body.dark .sidebar,body.dark .stat,body.dark .card,body.dark .invoice-paper{background:#172638}body.dark input,body.dark textarea,body.dark select{background:#102033;color:#edf3f9;border-color:#34495f}body.dark .section-title,body.dark th,body.dark .totals{background:#20344a;color:#e6edf5}body.dark .navbtn{color:#c0ccda}body.dark .navbtn.active{background:#263d55;color:#fff}body.dark .top-actions button{background:#172638;color:#e6edf5;border-color:#34495f}
-@media(max-width:780px){.layout{grid-template-columns:1fr;margin-top:12px;padding:0 10px}.sidebar{position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:7px}.navbtn{justify-content:center;text-align:center;padding:10px 4px;font-size:11px;margin:0;display:block}.navbtn .ico{display:block;width:auto;margin:0 auto 4px}.top-inner{padding:11px 12px}.brand h1{font-size:17px}.brand-icon{width:40px;height:40px}.top-actions button{font-size:11px;padding:8px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.grid{grid-template-columns:1fr}.card{padding:14px}.welcome{padding:20px}.welcome h2{font-size:19px}}
-@media(max-width:430px){.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:18px}.paper-head h2{font-size:20px}.invoice-list .saved-row{align-items:flex-start;flex-direction:column}}
-@media print{@page{size:A4;margin:12mm}body{background:#fff;color:#222}.topbar,.sidebar,.no-print,footer{display:none!important}.layout{display:block;margin:0;padding:0;max-width:none}.page{display:none!important}#invoicePage{display:block!important}.card{border:0;box-shadow:none;padding:0;margin:0}.invoice-paper{border:0;padding:0}input,textarea{border:0!important;box-shadow:none!important;padding:2px!important;color:#222!important}.section-title,th{background:#f2f4f7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+*{box-sizing:border-box}
+body{
+ margin:0;background:#eef2f7;color:#172033;
+ font-family:Arial,Tahoma,sans-serif;padding:14px;
+}
+.container{max-width:800px;margin:auto}
+.toolbar{
+ display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px;
+}
+button{
+ border:0;border-radius:8px;padding:12px 15px;
+ background:#092653;color:white;font-weight:bold;
+ cursor:pointer;font-size:14px;
+}
+button.secondary{background:#52739e}
+button.danger{background:#bd3434}
+.paper{
+ background:white;padding:22px;border:1px solid #d6dce6;
+ border-radius:8px;box-shadow:0 3px 15px #0001;
+}
+.top{
+ display:flex;justify-content:space-between;gap:12px;
+ align-items:center;border-bottom:3px solid #092653;
+ padding-bottom:16px;
+}
+.brand h2{color:#092653;margin:0 0 5px;font-size:23px}
+.brand input{font-size:15px;font-weight:bold}
+.invoice-title{
+ background:#092653;color:white;padding:15px 24px;
+ border-radius:9px;font-size:27px;font-weight:bold;
+}
+input,textarea{
+ width:100%;padding:10px;border:1px solid #cbd5e1;
+ border-radius:6px;font:inherit;min-width:0;
+}
+input:focus,textarea:focus{outline:2px solid #8eb9ed}
+.section{margin-top:20px}
+.section h3{
+ color:#092653;border-bottom:1px solid #cbd5e1;
+ padding-bottom:8px;
+}
+.details{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.field label{display:block;margin-bottom:6px;font-size:13px}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th{background:#092653;color:white;padding:11px 5px}
+td{border:1px solid #cbd5e1;padding:5px;text-align:center}
+td input{text-align:center;border:0;padding:9px 3px}
+.remove{background:#bd3434;padding:8px}
+.totals{
+ margin-top:18px;background:#eaf1ff;
+ padding:15px;border-radius:8px;text-align:left;
+}
+.total-line{display:flex;justify-content:space-between;margin:8px 0}
+.grand{font-size:21px;color:#092653;font-weight:bold}
+.note{margin-top:20px}
+.signature{
+ display:flex;justify-content:space-between;gap:15px;
+ margin-top:35px;
+}
+.signature div{width:45%;border-top:1px solid #555;padding-top:9px}
+.footer{
+ background:#092653;color:white;text-align:center;
+ padding:13px;border-radius:7px;margin-top:25px;
+}
+.history{
+ background:white;margin-top:20px;padding:15px;
+ border-radius:8px;
+}
+.history-item{
+ padding:10px;border-bottom:1px solid #ddd;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:8px;
+}
+.history-item button{padding:7px}
+@media(max-width:500px){
+ body{padding:7px}
+ .paper{padding:12px}
+ .invoice-title{font-size:21px;padding:12px}
+ .brand h2{font-size:18px}
+ .details{grid-template-columns:1fr}
+ th{font-size:12px}
+ td input{font-size:12px}
+ .toolbar button{flex:1}
+}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:white;padding:0}
+ .toolbar,.history,.no-print,.remove-col{display:none!important}
+ .paper{box-shadow:none;border:0;padding:0}
+ input,textarea{
+ border:0!important;background:transparent!important;
+ padding:4px!important;appearance:none;
+ }
+ .footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ th,.invoice-title{
+ -webkit-print-color-adjust:exact;print-color-adjust:exact;
+ }
+}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="top-inner"><div class="brand"><div class="brand-icon">📒</div><div><h1 id="appTitle">دفتر الفواتير</h1><p id="appSubtitle">نظّم فواتيرك ومبيعاتك بكل سهولة</p></div></div><div class="top-actions"><button onclick="showPage('settingsPage')">⚙️ الإعدادات</button><button onclick="toggleLanguage()">🌐 اللغة</button></div></div></header>
-<div class="layout">
-<aside class="sidebar no-print">
-<button class="navbtn active" data-page="homePage" onclick="showPage('homePage')"><span class="ico">⌂</span>الرئيسية</button>
-<button class="navbtn" data-page="invoicePage" onclick="newInvoice(true)"><span class="ico">＋</span>فاتورة جديدة</button>
-<button class="navbtn" data-page="savedPage" onclick="showPage('savedPage')"><span class="ico">▤</span>الفواتير</button>
-<button class="navbtn" data-page="customersPage" onclick="showPage('customersPage')"><span class="ico">♙</span>الزبناء</button>
-<button class="navbtn" data-page="settingsPage" onclick="showPage('settingsPage')"><span class="ico">⚙</span>الإعدادات</button>
-<button class="navbtn" data-page="helpPage" onclick="showPage('helpPage')"><span class="ico">؟</span>المساعدة</button>
-</aside>
-<main class="main">
-<section class="page active" id="homePage"><div class="welcome"><h2>مرحبا بك فدفتر الفواتير 👋</h2><p>كل فواتيرك وحساباتك مجموعين فبلاصة وحدة.</p></div>
-<div class="stats"><div class="stat"><div class="stat-top"><span class="label">مجموع الفواتير</span><span class="stat-icon">▤</span></div><strong id="statCount">0</strong></div><div class="stat"><div class="stat-top"><span class="label">مجموع المبيعات</span><span class="stat-icon">💰</span></div><strong id="statSales">0.00 DH</strong></div><div class="stat"><div class="stat-top"><span class="label">عدد الزبناء</span><span class="stat-icon">♙</span></div><strong id="statClients">0</strong></div></div>
-<div class="card"><div class="card-head"><h2>آخر الفواتير</h2><button class="btn secondary small-btn" onclick="showPage('savedPage')">شوف الكل ←</button></div><div class="gold-line"></div><div id="recentInvoices" class="invoice-list"></div></div><div class="actions no-print"><button class="btn primary" onclick="newInvoice(true)">＋ إنشاء فاتورة جديدة</button></div></section>
-<section class="page" id="invoicePage"><div class="card"><div class="card-head"><h2 id="invoiceHeading">فاتورة جديدة</h2><span class="customer-chip">العملة: DH</span></div><div class="gold-line"></div><div class="invoice-paper">
-<div class="paper-head"><div><h2>فاتورة البيع</h2><p>شكراً على ثقتكم</p></div><div class="paper-no" id="paperNumber">FAC-001</div></div>
-<div class="info-grid"><div class="info-box"><label>رقم الفاتورة</label><input id="invoiceNo" value="FAC-001"></div><div class="info-box"><label>التاريخ</label><input id="date" type="date"></div></div>
-<div class="section-title">معلومات البائع</div><div class="grid"><div class="field"><label>اسم الشركة أو النشاط</label><input id="seller" placeholder="اسم النشاط ديالك"></div><div class="field"><label>الهاتف</label><input id="phone" placeholder="06XXXXXXXX"></div></div><div class="field"><label>العنوان</label><input id="address" placeholder="المدينة والعنوان"></div>
-<div class="section-title">معلومات الزبون</div><div class="grid"><div class="field"><label>اسم الزبون</label><input id="client" list="customerOptions" placeholder="كتب اسم الزبون"><datalist id="customerOptions"></datalist></div><div class="field"><label>الهاتف</label><input id="clientPhone" placeholder="رقم الهاتف"></div></div><div class="field"><label>العنوان</label><input id="clientAddress" placeholder="عنوان الزبون"></div>
-<div class="section-title">تفاصيل البضاعة</div><div class="table-wrap"><table><thead><tr><th style="width:13%">الكمية</th><th style="width:39%">نوع البضاعة</th><th style="width:22%">ثمن الوحدة (DH)</th><th style="width:22%">المجموع (DH)</th><th class="no-print" style="width:4%"></th></tr></thead><tbody id="items"></tbody></table></div><div class="actions no-print"><button class="btn secondary small-btn" onclick="addItem()">＋ زيد سطر</button></div>
-<div class="section-title">الحسابات</div><div class="field no-print" style="max-width:230px"><label>الضريبة TVA (%)</label><input id="tax" type="number" min="0" max="100" value="0"></div><div class="totals"><div class="total-row"><span>المجموع بلا ضريبة</span><strong id="subtotal">0.00 DH</strong></div><div class="total-row"><span>الضريبة</span><strong id="taxAmount">0.00 DH</strong></div><div class="total-row total-final"><span>المجموع النهائي</span><strong id="grandTotal">0.00 DH</strong></div></div>
-<div class="section-title">ملاحظات</div><textarea id="notes" placeholder="ملاحظات إضافية..."></textarea></div>
-<div class="actions no-print"><button class="btn primary" onclick="saveInvoice()">💾 حفظ الفاتورة</button><button class="btn gold" onclick="printInvoice()">🖨️ طبع / PDF</button><button class="btn secondary" onclick="newInvoice()">＋ فاتورة جديدة</button></div><p class="note no-print">الفواتير كتتحفظ فهاد الجهاز والمتصفح. دير نسخة احتياطية بانتظام.</p></div></section>
-<section class="page" id="savedPage"><div class="card"><div class="card-head"><h2>الفواتير المحفوظة</h2><button class="btn primary small-btn" onclick="newInvoice(true)">＋ فاتورة جديدة</button></div><div class="gold-line"></div><input class="search" id="invoiceSearch" placeholder="قلب برقم الفاتورة أو اسم الزبون..."><div id="savedList" class="invoice-list"></div></div></section>
-<section class="page" id="customersPage"><div class="card"><div class="card-head"><h2>الزبناء ديالك</h2></div><div class="gold-line"></div><input class="search" id="customerSearch" placeholder="قلب على زبون..."><div id="customerList" class="invoice-list"></div></div></section>
-<section class="page" id="settingsPage"><div class="card"><h2>الإعدادات</h2><div class="gold-line"></div><div class="field"><label>اسم النشاط ديالك</label><input id="settingSeller" placeholder="اسم الشركة أو النشاط"></div><div class="field"><label>الهاتف</label><input id="settingPhone" placeholder="رقم الهاتف"></div><div class="field"><label>العنوان</label><input id="settingAddress" placeholder="العنوان"></div><div class="grid"><div class="field"><label>لغة التطبيق</label><select id="languageSelect" onchange="setLanguage(this.value)"><option value="ar">العربية</option><option value="fr">Français</option></select></div><div class="field"><label>المظهر</label><select id="themeSelect" onchange="setTheme(this.value)"><option value="light">فاتح</option><option value="dark">داكن</option></select></div></div><div class="actions"><button class="btn primary" onclick="saveSettings()">حفظ الإعدادات</button><button class="btn secondary" onclick="toggleLanguage()">تغيير اللغة</button></div><div class="section-title">النسخ الاحتياطي</div><div class="actions"><button class="btn secondary" onclick="exportBackup()">⬇ تصدير البيانات</button><label class="btn secondary" for="importFile">⬆ استيراد نسخة</label><input id="importFile" type="file" accept="application/json" hidden onchange="importBackup(event)"></div><p class="note">الإعدادات كتتعمر أوتوماتيكياً فالفواتير الجديدة. النسخة الاحتياطية كتحتافظ بالفواتير والإعدادات.</p></div></section>
-<section class="page" id="helpPage"><div class="card"><h2>المساعدة والدعم</h2><div class="gold-line"></div><h3 style="color:var(--navy)">كيفاش تستعمل دفتر الفواتير؟</h3><p class="note">1. اختار «فاتورة جديدة» وعمر معلومات الزبون.<br>2. زيد السلع أو الخدمات والكمية وثمن الوحدة.<br>3. المجموع كيتحسب بوحدو.<br>4. ضغط على «حفظ الفاتورة» باش تبقى عندك.<br>5. تقدر تفتح أي فاتورة قديمة أو تطبعها وتحفظها PDF.<br>6. استعمل النسخ الاحتياطي لحماية بياناتك.</p><p class="note">الفواتير محفوظة محلياً فالمتصفح على هاد الجهاز. مسح بيانات المتصفح يقدر يمسحها.</p></div></section>
-</main></div><footer>دفتر الفواتير · جميع الحقوق محفوظة</footer>
+<div class="container">
+
+<div class="toolbar">
+<button onclick="newInvoice()">＋ فاتورة جديدة</button>
+<button onclick="saveInvoice()">💾 حفظ الفاتورة</button>
+<button onclick="window.print()">🖨️ طباعة / PDF</button>
+<button class="secondary" onclick="showHistory()">📁 الفواتير السابقة</button>
+</div>
+
+<div class="paper" id="invoice">
+
+<div class="top">
+ <div class="brand">
+  <h2>دفتر الفواتير</h2>
+  <input id="business" placeholder="اسم المحل أو الشركة">
+ </div>
+ <div class="invoice-title">فاتورة</div>
+</div>
+
+<div class="section details">
+ <div class="field">
+  <label>رقم الفاتورة</label>
+  <input id="number" readonly>
+ </div>
+ <div class="field">
+  <label>التاريخ</label>
+  <input id="date" type="date">
+ </div>
+</div>
+
+<div class="section">
+ <h3>معلومات الزبون</h3>
+ <div class="details">
+  <div class="field">
+   <label>اسم الزبون</label>
+   <input id="client" placeholder="اسم الزبون">
+  </div>
+  <div class="field">
+   <label>الهاتف</label>
+   <input id="phone" type="tel" placeholder="رقم الهاتف">
+  </div>
+  <div class="field" style="grid-column:1/-1">
+   <label>العنوان</label>
+   <input id="address" placeholder="عنوان الزبون">
+  </div>
+ </div>
+</div>
+
+<div class="section">
+ <h3>تفاصيل المنتجات والسلع</h3>
+ <table>
+  <thead>
+   <tr>
+    <th>#</th>
+    <th>المنتج</th>
+    <th>الكمية</th>
+    <th>ثمن الوحدة (DH)</th>
+    <th>المجموع (DH)</th>
+    <th class="remove-col">حذف</th>
+   </tr>
+  </thead>
+  <tbody id="items"></tbody>
+ </table>
+ <button class="no-print" style="margin-top:12px" onclick="addItem()">
+  ＋ إضافة منتج
+ </button>
+</div>
+
+<div class="totals">
+ <div class="total-line">
+  <span>عدد المنتجات:</span>
+  <strong id="count">0</strong>
+ </div>
+ <div class="total-line grand">
+  <span>المجموع النهائي:</span>
+  <span id="grand">0.00 DH</span>
+ </div>
+</div>
+
+<div class="note">
+ <h3>ملاحظات</h3>
+ <textarea id="notes" rows="3" placeholder="ملاحظات إضافية..."></textarea>
+</div>
+
+<div class="signature">
+ <div>توقيع الزبون</div>
+ <div>توقيع المسؤول</div>
+</div>
+
+<div class="footer">
+ شكراً لكم على ثقتكم بنا
+ <br>دائماً في خدمتكم
+</div>
+
+</div>
+
+<div class="history" id="history" style="display:none">
+ <h3>الفواتير المحفوظة</h3>
+ <div id="historyList"></div>
+</div>
+
+</div>
+
 <script>
-const $=id=>document.getElementById(id);let editingId=null,currentLang=localStorage.getItem('daftarLang')||'ar';
-function money(n){return Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' DH'}
-function today(){const d=new Date(),o=d.getTimezoneOffset();return new Date(d.getTime()-o*60000).toISOString().slice(0,10)}
-function getInvoices(){try{return JSON.parse(localStorage.getItem('daftarInvoices')||'[]')}catch(e){return []}}
-function setInvoices(a){localStorage.setItem('daftarInvoices',JSON.stringify(a))}
-function getSettings(){try{return JSON.parse(localStorage.getItem('daftarSettings')||'{}')}catch(e){return {}}}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='homePage')renderHome();if(id==='savedPage')renderSaved();if(id==='customersPage')renderCustomers();if(id==='settingsPage')loadSettings()}
-function addItem(data={}){const tr=document.createElement('tr');tr.className='item';const q=document.createElement('input');q.type='number';q.min='0';q.step='0.01';q.className='quantity';q.value=data.quantity??1;const desc=document.createElement('input');desc.className='description';desc.placeholder='نوع البضاعة أو الخدمة';desc.value=data.description||'';const price=document.createElement('input');price.type='number';price.min='0';price.step='0.01';price.className='price';price.value=data.price??0;const amount=document.createElement('strong');amount.className='amount';amount.textContent=money(0);const del=document.createElement('button');del.type='button';del.className='btn danger small-btn remove-row no-print';del.textContent='×';del.onclick=()=>{tr.remove();calculate()};[q,desc,price].forEach(x=>x.addEventListener('input',calculate));[q,desc,price].forEach(x=>{const td=document.createElement('td');td.appendChild(x);tr.appendChild(td)});const tdAmount=document.createElement('td');tdAmount.appendChild(amount);tr.appendChild(tdAmount);const tdDel=document.createElement('td');tdDel.className='no-print';tdDel.appendChild(del);tr.appendChild(tdDel);$('items').appendChild(tr);calculate()}
-function calculate(){let subtotal=0;document.querySelectorAll('.item').forEach(row=>{const q=Math.max(0,Number(row.querySelector('.quantity').value)||0),p=Math.max(0,Number(row.querySelector('.price').value)||0),amount=q*p;subtotal+=amount;row.querySelector('.amount').textContent=money(amount)});const rate=Math.min(100,Math.max(0,Number($('tax').value)||0)),tax=subtotal*rate/100,total=subtotal+tax;$('subtotal').textContent=money(subtotal);$('taxAmount').textContent=money(tax);$('grandTotal').textContent=money(total);$('paperNumber').textContent=$('invoiceNo').value||'—';return{subtotal,tax,total}}
-$('tax').addEventListener('input',calculate);$('invoiceNo').addEventListener('input',calculate);
-function getInvoice(){const t=calculate();return{id:editingId||Date.now(),number:$('invoiceNo').value.trim(),date:$('date').value,seller:$('seller').value,phone:$('phone').value,address:$('address').value,client:$('client').value.trim(),clientPhone:$('clientPhone').value,clientAddress:$('clientAddress').value,items:[...document.querySelectorAll('.item')].map(r=>({description:r.querySelector('.description').value,quantity:Number(r.querySelector('.quantity').value)||0,price:Number(r.querySelector('.price').value)||0})),taxRate:Number($('tax').value)||0,subtotal:t.subtotal,tax:t.tax,total:t.total,notes:$('notes').value}}
-function saveInvoice(){if(!$('client').value.trim()){alert('عافاك دخل اسم الزبون الأول.');$('client').focus();return}if(!$('invoiceNo').value.trim()){alert('دخل رقم الفاتورة.');return}const inv=getInvoice(),all=getInvoices(),index=all.findIndex(x=>x.id===inv.id||x.number===inv.number);if(index>=0&&all[index].id!==editingId&&!confirm('رقم الفاتورة موجود. واش بغيتي تبدل الفاتورة القديمة؟'))return;if(index>=0)all[index]=inv;else all.push(inv);try{setInvoices(all);editingId=inv.id;renderSaved();renderHome();alert('تحفظات الفاتورة بنجاح.')}catch(e){alert('ما قدرناش نحفظو الفاتورة. تأكد من مساحة التخزين.')}}
-function safeText(tag,text){const el=document.createElement(tag);el.textContent=text;return el}
-function makeInvoiceRow(inv){const row=document.createElement('div');row.className='saved-row';const info=document.createElement('div');info.className='saved-main';info.append(safeText('strong',(inv.number||'بلا رقم')+' — '+(inv.client||'بلا اسم')),safeText('small',(inv.date||'')+' · '+money(inv.total)));const actions=document.createElement('div');actions.className='row-actions';const open=document.createElement('button');open.className='btn secondary small-btn';open.textContent='فتح';open.onclick=()=>loadInvoice(inv.id);const print=document.createElement('button');print.className='btn gold small-btn';print.textContent='PDF';print.onclick=()=>{loadInvoice(inv.id);setTimeout(printInvoice,100)};const del=document.createElement('button');del.className='btn danger small-btn';del.textContent='حذف';del.onclick=()=>deleteInvoice(inv.id);actions.append(open,print,del);row.append(info,actions);return row}
-function renderSaved(){const list=$('savedList'),query=($('invoiceSearch').value||'').toLowerCase();list.innerHTML='';const all=getInvoices().slice().reverse().filter(x=>(x.client||'').toLowerCase().includes(query)||(x.number||'').toLowerCase().includes(query));if(!all.length){list.innerHTML='<div class="empty">ما كايناش فواتير مطابقة دابا.</div>';return}all.forEach(inv=>list.appendChild(makeInvoiceRow(inv)))}
-function renderHome(){const all=getInvoices(),clients=[...new Set(all.map(x=>(x.client||'').trim()).filter(Boolean))];$('statCount').textContent=all.length;$('statSales').textContent=money(all.reduce((s,x)=>s+(Number(x.total)||0),0));$('statClients').textContent=clients.length;const box=$('recentInvoices');box.innerHTML='';if(!all.length){box.innerHTML='<div class="empty">مازال ما سجلتي حتى فاتورة. أنشئ أول فاتورة ديالك.</div>';return}all.slice(-5).reverse().forEach(inv=>box.appendChild(makeInvoiceRow(inv)))}
-function renderCustomers(){const box=$('customerList'),q=($('customerSearch').value||'').toLowerCase();box.innerHTML='';const map=new Map();getInvoices().forEach(i=>{if(i.client){const old=map.get(i.client)||{name:i.client,phone:i.clientPhone||'',address:i.clientAddress||'',count:0,total:0};old.count++;old.total+=Number(i.total)||0;if(!old.phone)old.phone=i.clientPhone||'';if(!old.address)old.address=i.clientAddress||'';map.set(i.client,old)}});const clients=[...map.values()].filter(c=>c.name.toLowerCase().includes(q));if(!clients.length){box.innerHTML='<div class="empty">ما كاين حتى زبون مسجل.</div>';return}clients.forEach(c=>{const row=document.createElement('div');row.className='saved-row';const info=document.createElement('div');info.className='saved-main';info.append(safeText('strong',c.name),safeText('small',(c.phone||'بدون هاتف')+' · '+c.count+' فواتير · '+money(c.total)));row.appendChild(info);box.appendChild(row)})}
-function loadInvoice(id){const inv=getInvoices().find(x=>x.id===id);if(!inv)return;editingId=inv.id;$('invoiceHeading').textContent='تعديل الفاتورة';$('invoiceNo').value=inv.number||'';$('date').value=inv.date||today();$('seller').value=inv.seller||'';$('phone').value=inv.phone||'';$('address').value=inv.address||'';$('client').value=inv.client||'';$('clientPhone').value=inv.clientPhone||'';$('clientAddress').value=inv.clientAddress||'';$('tax').value=inv.taxRate||0;$('notes').value=inv.notes||'';$('items').innerHTML='';(inv.items||[]).forEach(addItem);if(!(inv.items||[]).length)addItem();calculate();showPage('invoicePage')}
-function deleteInvoice(id){if(!confirm('واش متأكد بغيتي تحذف هاد الفاتورة؟'))return;setInvoices(getInvoices().filter(x=>x.id!==id));renderSaved();renderHome();renderCustomers();if(editingId===id)editingId=null}
-function newInvoice(open=false){editingId=null;$('invoiceHeading').textContent='فاتورة جديدة';$('invoiceNo').value=nextInvoiceNumber();$('date').value=today();$('seller').value='';$('phone').value='';$('address').value='';$('client').value='';$('clientPhone').value='';$('clientAddress').value='';$('tax').value=0;$('notes').value='';$('items').innerHTML='';const s=getSettings();$('seller').value=s.seller||'';$('phone').value=s.phone||'';$('address').value=s.address||'';addItem();calculate();if(open)showPage('invoicePage')}
-function nextInvoiceNumber(){const n=getInvoices().length+1;return'FAC-'+String(n).padStart(3,'0')}
-function printInvoice(){calculate();window.print()}
-function loadSettings(){const s=getSettings();$('settingSeller').value=s.seller||'';$('settingPhone').value=s.phone||'';$('settingAddress').value=s.address||'';$('languageSelect').value=currentLang;$('themeSelect').value=localStorage.getItem('daftarTheme')||'light'}
-function saveSettings(){const s={seller:$('settingSeller').value.trim(),phone:$('settingPhone').value.trim(),address:$('settingAddress').value.trim()};localStorage.setItem('daftarSettings',JSON.stringify(s));alert('تحفظات الإعدادات بنجاح.')}
-function setTheme(v){document.body.classList.toggle('dark',v==='dark');localStorage.setItem('daftarTheme',v)}
-function setLanguage(v){currentLang=v;localStorage.setItem('daftarLang',v);document.documentElement.lang=v;document.documentElement.dir=v==='ar'?'rtl':'ltr';alert(v==='fr'?'La langue française est sélectionnée.':'تم اختيار العربية.')}
-function toggleLanguage(){setLanguage(currentLang==='ar'?'fr':'ar');$('languageSelect').value=currentLang}
-function exportBackup(){const data={invoices:getInvoices(),settings:getSettings(),language:currentLang,theme:localStorage.getItem('daftarTheme')||'light'};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='daftar-factures-backup.json';a.click();URL.revokeObjectURL(url)}
-function importBackup(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!Array.isArray(d.invoices))throw Error();if(!confirm('استيراد النسخة سيعوض البيانات الحالية. واش متأكد؟'))return;setInvoices(d.invoices);localStorage.setItem('daftarSettings',JSON.stringify(d.settings||{}));if(d.language)setLanguage(d.language);if(d.theme)setTheme(d.theme);renderHome();alert('تم استيراد النسخة بنجاح.')}catch(err){alert('الملف غير صالح أو غير متوافق.')}};reader.readAsText(file);e.target.value=''}
-$('invoiceSearch').addEventListener('input',renderSaved);$('customerSearch').addEventListener('input',renderCustomers);
-(function init(){setTheme(localStorage.getItem('daftarTheme')||'light');$('date').value=today();newInvoice(false);renderHome();loadSettings()})();
-</script></body></html>
+const $ = id => document.getElementById(id);
+
+let currentNumber = 1;
+
+function getInvoices(){
+ try{return JSON.parse(localStorage.getItem("myInvoices")||"[]")}
+ catch(e){return []}
+}
+
+function nextNumber(){
+ let saved = Number(localStorage.getItem("invoiceCounter")||0);
+ currentNumber = saved+1;
+ $("number").value=String(currentNumber).padStart(3,"0");
+}
+
+function addItem(name="",qty=1,price=""){
+ const tbody=$("items");
+ const tr=document.createElement("tr");
+ tr.innerHTML=`
+ <td class="index"></td>
+ <td><input class="product" placeholder="اسم المنتج"></td>
+ <td><input class="qty" type="number" min="0" step="any" value="1"></td>
+ <td><input class="price" type="number" min="0" step="any" placeholder="0.00"></td>
+ <td class="line-total">0.00</td>
+ <td class="remove-col"><button class="remove" onclick="this.closest('tr').remove();calculate()">×</button></td>
+ `;
+ tbody.appendChild(tr);
+ tr.querySelector(".product").value=name;
+ tr.querySelector(".qty").value=qty;
+ tr.querySelector(".price").value=price;
+
+ tr.querySelectorAll("input").forEach(input=>{
+  input.addEventListener("input",calculate);
+ });
+ calculate();
+}
+
+function calculate(){
+ let total=0;
+ let count=0;
+ document.querySelectorAll("#items tr").forEach((tr,i)=>{
+  tr.querySelector(".index").textContent=i+1;
+  let qty=Number(tr.querySelector(".qty").value)||0;
+  let price=Number(tr.querySelector(".price").value)||0;
+  let line=qty*price;
+  tr.querySelector(".line-total").textContent=line.toFixed(2);
+  total+=line;
+  count+=qty;
+ });
+ $("count").textContent=count;
+ $("grand").textContent=total.toFixed(2)+" DH";
+}
+
+function getData(){
+ return {
+  number:$("number").value,
+  date:$("date").value,
+  business:$("business").value,
+  client:$("client").value,
+  phone:$("phone").value,
+  address:$("address").value,
+  notes:$("notes").value,
+  items:[...document.querySelectorAll("#items tr")].map(tr=>({
+   name:tr.querySelector(".product").value,
+   qty:tr.querySelector(".qty").value,
+   price:tr.querySelector(".price").value
+  }))
+ };
+}
+
+function saveInvoice(){
+ const data=getData();
+ if(!data.client.trim()){
+  alert("المرجو إدخال اسم الزبون");
+  return;
+ }
+ let invoices=getInvoices();
+ const index=invoices.findIndex(x=>x.number===data.number);
+ if(index>=0) invoices[index]=data;
+ else invoices.push(data);
+ localStorage.setItem("myInvoices",JSON.stringify(invoices));
+ localStorage.setItem("invoiceCounter",String(Math.max(
+  Number(localStorage.getItem("invoiceCounter")||0),
+  Number(data.number)||0
+ )));
+ alert("تم حفظ الفاتورة بنجاح");
+ showHistory();
+}
+
+function loadInvoice(data){
+ $("number").value=data.number;
+ $("date").value=data.date;
+ $("business").value=data.business||"";
+ $("client").value=data.client||"";
+ $("phone").value=data.phone||"";
+ $("address").value=data.address||"";
+ $("notes").value=data.notes||"";
+ $("items").innerHTML="";
+ (data.items||[]).forEach(item=>addItem(item.name,item.qty,item.price));
+ calculate();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function newInvoice(){
+ if(!confirm("إنشاء فاتورة جديدة؟ تأكد من حفظ الفاتورة الحالية أولا."))return;
+ $("client").value="";
+ $("phone").value="";
+ $("address").value="";
+ $("notes").value="";
+ $("items").innerHTML="";
+ $("date").value=new Date().toISOString().slice(0,10);
+ nextNumber();
+ addItem();
+}
+
+function showHistory(){
+ $("history").style.display="block";
+ let list=$("historyList");
+ list.innerHTML="";
+ let invoices=getInvoices().slice().reverse();
+ if(!invoices.length){
+  list.textContent="لا توجد فواتير محفوظة.";
+  return;
+ }
+ invoices.forEach(data=>{
+  let div=document.createElement("div");
+  div.className="history-item";
+  let info=document.createElement("span");
+  info.textContent="فاتورة "+data.number+" - "+data.client+" - "+data.date;
+  let open=document.createElement("button");
+  open.textContent="فتح";
+  open.onclick=()=>loadInvoice(data);
+  let del=document.createElement("button");
+  del.textContent="حذف";
+  del.className="danger";
+  del.onclick=()=>{
+   if(confirm("هل تريد حذف هذه الفاتورة؟")){
+    localStorage.setItem("myInvoices",JSON.stringify(
+     getInvoices().filter(x=>x.number!==data.number)
+    ));
+    showHistory();
+   }
+  };
+  div.append(info,open,del);
+  list.appendChild(div);
+ });
+}
+
+$("date").value=new Date().toISOString().slice(0,10);
+nextNumber();
+addItem();
+</script>
+</body>
+</html>
